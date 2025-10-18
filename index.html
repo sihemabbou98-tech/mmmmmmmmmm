@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لعبة أصوات الحيوانات</title>
+<style>
+  body { text-align: center; font-family: "Tahoma"; background: #f9f9f9; }
+  h2 { color: #333; }
+  button { font-size: 18px; padding: 10px 20px; margin: 15px; cursor: pointer; border-radius: 10px; border: none; background-color: #4caf50; color: white; }
+  img { width: 130px; margin: 10px; cursor: pointer; border-radius: 12px; transition: 0.3s; border: 2px solid transparent; }
+  img:hover { transform: scale(1.1); }
+  .correct { border-color: green; }
+  .wrong { border-color: red; }
+</style>
+</head>
+<body>
+
+<h2>🎧 استمعي للصوت واختاري الحيوان الصحيح</h2>
+<button id="playSound">🔊 تشغيل الصوت</button>
+
+<div>
+  <img src="chat.jpg" id="chat" alt="قطة">
+  <img src="elephant.jpg" id="elephant" alt="فيل">
+  <img src="vache.jpg" id="vache" alt="بقرة">
+  <img src="chien.jpg" id="chien" alt="كلب">
+</div>
+
+<h3 id="message"></h3>
+
+<script>
+  // 🐾 الأصوات
+  const animalSounds = {
+    chat: new Audio('chat.mp3'),
+    elephant: new Audio('elephant.mp3'),
+    vache: new Audio('vache.mp3'),
+    chien: new Audio('chien.mp3')
+  };
+
+  // 🎵 أصوات النتيجة
+  const clap = new Audio('clap.mp3');
+  const wrong = new Audio('wrong.mp3');
+
+  // 🔄 الحيوانات المتوفرة
+  const names = ['chat', 'elephant', 'vache', 'chien'];
+  let currentAnimal = null;
+
+  // 🔊 اختيار صوت جديد وتشغيله
+  function nextRound() {
+    // إزالة الألوان السابقة
+    document.querySelectorAll('img').forEach(img => {
+      img.classList.remove('correct', 'wrong');
+    });
+
+    // اختيار حيوان عشوائي جديد
+    currentAnimal = names[Math.floor(Math.random() * names.length)];
+    document.getElementById('message').textContent = "🎧 استمعي للصوت واختاري الحيوان الصحيح";
+    animalSounds[currentAnimal].play();
+  }
+
+  // أول صوت عند بداية اللعبة
+  nextRound();
+
+  // زر تشغيل الصوت
+  document.getElementById('playSound').onclick = () => {
+    animalSounds[currentAnimal].play();
+  };
+
+  // التحقق من الإجابة
+  document.querySelectorAll('img').forEach(img => {
+    img.onclick = () => {
+      if (img.id === currentAnimal) {
+        img.classList.add('correct');
+        document.getElementById('message').textContent = "🎉 إجابة صحيحة!";
+        clap.play();
+        setTimeout(nextRound, 2000); // جولة جديدة بعد ثانيتين
+      } else {
+        img.classList.add('wrong');
+        document.getElementById('message').textContent = "❌ خطأ، حاولي مرة أخرى!";
+        wrong.play();
+      }
+    };
+  });
+</script>
+
+</body>
+</html>
